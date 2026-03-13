@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html ng-app="complaintApp">
+<head>
+    <title>Complaint Registration System</title>
+
+    <!-- AngularJS -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- JS -->
+    <script src="app.js"></script>
+</head>
+
+<body ng-controller="complaintController">
+
+<header>
+    <h1>Complaint Registration System</h1>
+</header>
+
+<div class="container">
+
+<!-- Complaint Form -->
+<h2>Register Complaint</h2>
+
+<form name="complaintForm" ng-submit="submitComplaint()" novalidate>
+
+<label>User Name *</label>
+<input type="text" ng-model="complaint.name" required>
+
+<p class="error" ng-show="submitted && !complaint.name">
+User name is required
+</p>
+
+
+<label>Email *</label>
+<input type="email" ng-model="complaint.email" required>
+
+<p class="error" ng-show="submitted && complaintForm.$error.email">
+Invalid email format
+</p>
+
+
+<label>Contact Number *</label>
+<input type="text" ng-model="complaint.contact" ng-pattern="/^[0-9]{10}$/" required>
+
+<p class="error" ng-show="submitted && complaintForm.$error.pattern">
+Enter valid 10 digit contact number
+</p>
+
+
+<label>Complaint Category *</label>
+<select ng-model="complaint.category" required>
+<option value="">Select Category</option>
+<option>Technical</option>
+<option>Service</option>
+<option>Billing</option>
+<option>Other</option>
+</select>
+
+
+<label>Complaint Description *</label>
+<textarea ng-model="complaint.description" required></textarea>
+
+<p class="error" ng-show="submitted && !complaint.description">
+Description is required
+</p>
+
+
+<label>Priority Level *</label>
+
+<div class="priority">
+<label><input type="radio" ng-model="complaint.priority" value="Low" required> Low</label>
+<label><input type="radio" ng-model="complaint.priority" value="Medium"> Medium</label>
+<label><input type="radio" ng-model="complaint.priority" value="High"> High</label>
+</div>
+
+<br>
+
+<button type="submit">Submit Complaint</button>
+
+</form>
+
+<hr>
+
+<!-- Complaint List -->
+<h2>Submitted Complaints</h2>
+
+<p ng-if="complaints.length == 0">
+No complaints registered yet
+</p>
+
+<table ng-if="complaints.length > 0">
+
+<tr>
+<th>Name</th>
+<th>Category</th>
+<th>Priority</th>
+<th>Status</th>
+</tr>
+
+<tr ng-repeat="c in complaints">
+<td>{{c.name}}</td>
+<td>{{c.category}}</td>
+<td class="{{c.priority | lowercase}}">{{c.priority}}</td>
+<td class="pending">{{c.status}}</td>
+</tr>
+
+</table>
+
+</div>
+
+</body>
+</html>
